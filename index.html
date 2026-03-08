@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women's Day Surprise</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,600;1,700&family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --pink: #ff7eb3;
+            --purple: #7a28cb;
+            --gold: #ffd700;
+            --soft-red: #ff4d6d;
+            --white: #ffffff;
+            --bg-gradient: linear-gradient(-45deg, #2b0f4c, #591854, #8b1e51, #d64a75);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--white);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Particle Containers */
+        #particles, #confetti-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .step-container {
+            position: absolute;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(30px) scale(0.95);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 40px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .step-container.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: -webkit-linear-gradient(45deg, var(--gold), var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.4));
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--pink), var(--soft-red));
+            border: none;
+            padding: 12px 35px;
+            color: white;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 126, 179, 0.5);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 126, 179, 0.8);
+        }
+
+        /* Step 2 Typing Text */
+        #typing-text {
+            font-size: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            min-height: 80px;
+            color: var(--gold);
+        }
+
+        /* Step 3 Photo Grid */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .photo-card {
+            width: 100%;
+            height: 180px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(255, 126, 179, 0.4);
+            border: 2px solid transparent;
+            background-origin: border-box;
+            background-clip: content-box, border-box;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-card:hover {
+            transform: scale(1.05);
+            border-color: var(--gold);
+            box-shadow: 0 0 25px var(--gold);
+            z-index: 5;
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Final Step Images */
+        .final-image-container {
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto 25px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 30px var(--gold);
+            border: 3px solid var(--gold);
+        }
+
+        .final-image-container img {
+            width: 100%;
+            display: block;
+        }
+
+        .final-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--gold);
+            text-shadow: 0 0 20px var(--gold), 0 0 40px var(--pink);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); text-shadow: 0 0 20px var(--gold); }
+            50% { transform: scale(1.05); text-shadow: 0 0 35px var(--gold), 0 0 15px var(--white); }
+            100% { transform: scale(1); text-shadow: 0 0 20px var(--gold); }
+        }
+
+        /* Footer Signature */
+        .footer-signature {
+            position: fixed;
+            bottom: 15px;
+            right: 20px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            color: var(--white);
+            text-shadow: 0 0 10px var(--white), 0 0 20px var(--pink);
+            z-index: 100;
+            animation: glowText 2s infinite alternate;
+        }
+
+        @keyframes glowText {
+            from { text-shadow: 0 0 5px var(--white), 0 0 10px var(--pink); }
+            to { text-shadow: 0 0 15px var(--white), 0 0 30px var(--pink), 0 0 40px var(--purple); }
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: absolute;
+            font-size: 1.5rem;
+            bottom: -20px;
+            animation: floatUp linear forwards;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            to {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(120vh) rotate(720deg);
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2rem; }
+            .photo-card { height: 140px; }
+            .final-text { font-size: 2.8rem; }
+            .step-container { padding: 30px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="" type="audio/mpeg">
+    </audio>
+
+    <div id="particles"></div>
+    <div id="confetti-container"></div>
+
+    <div class="step-container active" id="home">
+        <h1>Women's Day Surprise</h1>
+        <p>A special magical journey awaits you. Are you ready?</p>
+        <button class="btn" onclick="nextStep('step1')">Start Experience ✨</button>
+    </div>
+
+    <div class="step-container" id="step1">
+        <h1>Hello Beautiful</h1>
+        <p>Today is a day to celebrate you. Let the magic begin, and take a moment to feel special.</p>
+        <button class="btn" onclick="nextStep('step2')">Next 💖</button>
+    </div>
+
+    <div class="step-container" id="step2">
+        <h2 style="color: var(--pink)">You Are Amazing</h2>
+        <div id="typing-text"></div>
+        <br>
+        <button class="btn" onclick="nextStep('step3')">See Surprise 🦋</button>
+    </div>
+
+    <div class="step-container" id="step3">
+        <h2>Beautiful Memories</h2>
+        <div class="photo-grid">
+            <div class="photo-card"><img id="img1" src="" alt="Photo 1"></div>
+            <div class="photo-card"><img id="img2" src="" alt="Photo 2"></div>
+            <div class="photo-card"><img id="img3" src="" alt="Photo 3"></div>
+            <div class="photo-card"><img id="img4" src="" alt="Photo 4"></div>
+        </div>
+        <button class="btn" onclick="nextStep('step4')">Continue 🌸</button>
+    </div>
+
+    <div class="step-container" id="step4">
+        <h1>An Inspiration</h1>
+        <p style="font-size: 1.2rem; font-style: italic; color: var(--gold);">
+            "Today we celebrate the strength, kindness and brilliance of every woman."
+        </p>
+        <p>Your light makes the world a better, brighter place. Never forget how truly incredible you are.</p>
+        <button class="btn" onclick="nextStep('step5')">Open Final Gift 🎁</button>
+    </div>
+
+    <div class="step-container" id="step5">
+        <div class="final-text">Happy Women's Day</div>
+        <br>
+        <div class="final-image-container">
+            <img id="finalImg" src="" alt="Happy Women's Day">
+        </div>
+        <p>Keep shining, today and always!</p>
+    </div>
+
+    <div class="footer-signature">Made By ~ MAYANK</div>
+
+    <script>
+        // --- Asset Configuration ---
+        const musicLink = "https://files.catbox.moe/f0bkbv.mp3";
+        const photo1 = "https://i.postimg.cc/y85qJZhD/adf13105983e81279b95ea75b6a8d05c.jpg";
+        const photo2 = "https://i.postimg.cc/3x6MyvjL/62bdb82ec3330ba96c38992ea5d3d0a2.jpg";
+        const photo3 = "https://i.postimg.cc/NjVhyH8x/4e8d1ac35af76e469178488ab2743cbb.jpg";
+        const photo4 = "https://i.postimg.cc/kgZrVbNh/f356dec273b82ec03c2320a0f83e4bb0.jpg";
+        const finalImage = "https://i.postimg.cc/Sx50XMLL/f465e61d10cc127706608f8c81ae7a08.jpg";
+
+        // Inject Media Sources
+        document.getElementById('bg-music').src = musicLink;
+        document.getElementById('img1').src = photo1;
+        document.getElementById('img2').src = photo2;
+        document.getElementById('img3').src = photo3;
+        document.getElementById('img4').src = photo4;
+        document.getElementById('finalImg').src = finalImage;
+
+        // --- Logic & Animations ---
+        let heartInterval;
+        let confettiInterval;
+
+        function nextStep(stepId) {
+            // Hide all steps
+            document.querySelectorAll('.step-container').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            // Show target step
+            setTimeout(() => {
+                document.getElementById(stepId).classList.add('active');
+            }, 300); // slight delay for smooth cross-fade effect
+
+            // Step-specific triggers
+            if(stepId === 'step1') {
+                // Play music on first interaction (fixes browser autoplay policies)
+                const audio = document.getElementById('bg-music');
+                audio.play().catch(e => console.log("Audio play blocked until interaction.", e));
+                startHearts();
+            }
+            if(stepId === 'step2') {
+                startTyping();
+            }
+            if(stepId === 'step5') {
+                startConfetti();
+            }
+        }
+
+        // Floating Hearts
+        function startHearts() {
+            if(heartInterval) return;
+            heartInterval = setInterval(() => {
+                const heart = document.createElement('div');
+                heart.innerHTML = ['❤️', '💖', '🌸', '✨'][Math.floor(Math.random() * 4)];
+                heart.classList.add('heart');
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's'; // 4-7 seconds
+                heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                
+                document.getElementById('particles').appendChild(heart);
+                
+                setTimeout(() => { heart.remove(); }, 7000);
+            }, 300);
+        }
+
+        // Typing Text Animation
+        const textToType = "Strong, beautiful, inspiring women make the world brighter.";
+        let charIndex = 0;
+        let isTypingStarted = false;
+
+        function startTyping() {
+            if(isTypingStarted) return;
+            isTypingStarted = true;
+            document.getElementById('typing-text').innerHTML = "";
+            
+            function type() {
+                if (charIndex < textToType.length) {
+                    document.getElementById('typing-text').innerHTML += textToType.charAt(charIndex);
+                    charIndex++;
+                    setTimeout(type, 50);
+                }
+            }
+            setTimeout(type, 500); // Wait for section transition
+        }
+
+        // Confetti Explosion
+        function startConfetti() {
+            const colors = ['#ff7eb3', '#ffd700', '#ffffff', '#7a28cb', '#ff4d6d'];
+            
+            confettiInterval = setInterval(() => {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                
+                // Random shapes (squares or strips)
+                if(Math.random() > 0.5) {
+                    confetti.style.width = '15px';
+                    confetti.style.height = '5px';
+                }
+                
+                document.getElementById('confetti-container').appendChild(confetti);
+                
+                setTimeout(() => { confetti.remove(); }, 4000);
+            }, 50); // High spawn rate for explosion effect
+        }
+    </script>
+</body>
+</html>
